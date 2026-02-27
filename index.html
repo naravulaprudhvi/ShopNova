@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopNova – Smart Retail Control System</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=2.15">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <h1><span class="icon">🏪</span> ShopNova – Smart Retail Control System</h1>
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-outline" id="viewHistoryBtn">
+                    📜 History Logs
+                </button>
+                <button class="btn btn-outline" id="printBtn">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"
+                        style="vertical-align: text-bottom; margin-right: 4px;">
+                        <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z" />
+                        <path
+                            d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z" />
+                    </svg>
+                    Print Last Bill
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard Section -->
+        <section class="dashboard-grid">
+            <div class="stat-card" id="incomeCard" title="View Income History">
+                <div class="stat-title">Income (Revenue)</div>
+                <div class="stat-value text-primary">₹<span id="incomeVal">0.00</span></div>
+            </div>
+            <div class="stat-card" id="expensesCard" title="View Expense History">
+                <div class="stat-title">Total Expenses</div>
+                <div class="stat-value text-danger">₹<span id="expensesVal">0.00</span></div>
+            </div>
+            <div class="stat-card" id="taxCard" title="View Tax History">
+                <div class="stat-title">Tax Collected (3%)</div>
+                <div class="stat-value text-warning">₹<span id="taxVal">0.00</span></div>
+            </div>
+            <div class="stat-card" id="profitCard" title="View Profit History">
+                <div class="stat-title">Net Profit</div>
+                <div class="stat-value text-success">₹<span id="profitVal">0.00</span></div>
+            </div>
+        </section>
+
+        <!-- Main Content Layout -->
+        <div class="content-grid">
+            <!-- Left Column: Forms -->
+            <div class="form-column">
+                <div class="card">
+                    <div class="card-header d-flex justify-between align-center">
+                        <h2>🛒 Process Sale</h2>
+                        <button type="button" class="btn btn-sm btn-outline" id="addSaleRowBtn"
+                            style="color: var(--primary); border-color: var(--primary); padding: 0.25rem 0.5rem; font-size: 0.75rem;">+
+                            Add Item</button>
+                    </div>
+                    <form id="sellProductForm" class="card-body">
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label for="customerName">Customer Name</label>
+                            <input type="text" id="customerName" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div id="saleRowsContainer">
+                            <!-- JS injects rows here dynamically -->
+                        </div>
+                        <button type="submit" class="btn btn-success w-100" style="margin-top: 0.5rem;">Complete
+                            Sale</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📦 Add New Product</h2>
+                    </div>
+                    <form id="addProductForm" class="card-body">
+                        <div class="form-group">
+                            <label for="productName">Product Name</label>
+                            <input type="text" id="productName" placeholder="e.g. Wireless Mouse" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productPrice">Price (₹)</label>
+                                <input type="number" id="productPrice" min="0" step="0.01" placeholder="0.00" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productQty">Quantity</label>
+                                <input type="number" id="productQty" min="1" placeholder="1" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Add Product</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>💸 Record Expense</h2>
+                    </div>
+                    <form id="addExpenseForm" class="card-body">
+                        <div class="form-group">
+                            <label for="expenseDesc">Description</label>
+                            <input type="text" id="expenseDesc" placeholder="e.g. Electricity Bill" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expenseAmount">Amount (₹)</label>
+                            <input type="number" id="expenseAmount" min="0" step="0.01" placeholder="0.00" required>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100">Add Expense</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Tables/Lists -->
+            <div class="list-column">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-between align-center">
+                        <h2>📋 Inventory List</h2>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <select id="filterInventory"
+                                style="padding: 0.4rem; border-radius: 6px; border: 1px solid var(--border-color); font-size: 0.875rem;">
+                                <option value="all">All Items</option>
+                                <option value="instock">In Stock</option>
+                                <option value="lowstock">Low Stock (≤ 5)</option>
+                                <option value="outstock">Out of Stock</option>
+                            </select>
+                            <input type="text" id="searchInventory" placeholder="Search products..."
+                                style="padding: 0.4rem; border-radius: 6px; border: 1px solid var(--border-color); width: 200px; font-size: 0.875rem;">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Product Name</th>
+                                    <th class="text-right">Price</th>
+                                    <th class="text-right">In Stock</th>
+                                    <th class="text-right">Total Value</th>
+                                    <th class="text-center">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="emptyInventoryMsg" class="empty-state">
+                        <div class="empty-icon">📂</div>
+                        <p>No products in inventory yet.<br>Add some to get started!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for Receipt -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🧾 Sale Receipt</h2>
+                <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body" id="receiptContent">
+                <!-- Receipt content goes here -->
+            </div>
+            <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="button" class="btn btn-secondary" id="cancelReceiptBtn"
+                    onclick="document.getElementById('receiptModal').classList.remove('active')">Cancel</button>
+                <button type="button" class="btn btn-primary" id="printReceiptBtn">Print Receipt</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for History Logs -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content" style="max-width: 800px; width: 95%;">
+            <div class="modal-header" style="flex-wrap: wrap; gap: 0.5rem;">
+                <h2 id="historyTitle" style="margin-right: auto;">📜 History Logs</h2>
+                <select id="filterHistory"
+                    style="padding: 0.4rem; border-radius: 6px; border: 1px solid var(--border-color); width: 140px; font-size: 0.875rem;">
+                    <option value="profit">All Entries</option>
+                    <option value="income">Income / Sales</option>
+                    <option value="expense">Expenses</option>
+                    <option value="tax">Tax Collection</option>
+                </select>
+                <input type="text" id="searchHistory" placeholder="Search by name, item..."
+                    style="margin-right: 1rem; padding: 0.4rem; border-radius: 6px; border: 1px solid var(--border-color); width: 180px; font-size: 0.875rem;">
+                <button type="button" class="close-btn" id="closeHistoryBtn" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body" id="historyContent"
+                style="max-height: 400px; overflow-y: auto; overflow-x: auto; font-family: inherit; font-size: 0.875rem;">
+                <!-- History content goes here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer"
+        style="position: fixed; top: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 10px;">
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
